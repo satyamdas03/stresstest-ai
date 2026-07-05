@@ -1,0 +1,167 @@
+================================================================================
+PROJECT SPEC: STRESSTEST AI
+Adversarial Stress-Testing Framework for Deterministic Financial Engines
+================================================================================
+
+PROJECT MISSION STATEMENT
+--------------------------------------------------------------------------------
+Build an open-source "Chaos Monkey for financial advice engines" that uses LLM-
+generated adversarial scenarios, synthetic data generation, and worst-case
+bounds to automatically discover failures in deterministic financial models.
+
+WHAT WE ARE BUILDING
+--------------------------------------------------------------------------------
+A validation framework that:
+1. Takes a deterministic financial engine (e.g., portfolio assurance / retirement
+   drawdown / risk-rating rules engine) as a black or white box
+2. Generates thousands of adversarial market, client, and lifecycle scenarios
+3. Runs the engine across all scenarios and detects failures
+4. Clusters failures by root cause and severity
+5. Produces an automated model-risk report for compliance and engineering teams
+6. Quantifies coverage and confidence in the validation itself
+
+THE MARKET GAP THIS CLOSES
+--------------------------------------------------------------------------------
+- Wealthtech and financial-advice engines rely on deterministic rules engines.
+- Their testing today is manual: a few scenarios, a few edge cases.
+- There is no open-source framework that systematically combines:
+  * LLM-driven adversarial scenario ideation
+  * Synthetic tabular data generation for realistic clients
+  * Automated failure detection
+  * Worst-case-bound analysis
+  * Human-readable model-risk reports
+- StressTestAI automates the validation gap between deterministic math and
+  real-world complexity.
+
+WHY THIS GETS YOU HIRED AT A QUANT FIRM
+--------------------------------------------------------------------------------
+1. Quant firms lose money when models break. A candidate who has built a
+   system to break financial models is rare.
+2. It maps directly to model-risk management, regulatory scrutiny, and capital
+   markets stress testing.
+3. It demonstrates adversarial thinking — a skill Jane Street and Citadel
+   value highly.
+4. It connects your Financial Simplicity work to a quantifiable, finance-wide
+   problem.
+5. It shows end-to-end ownership: scenario generation, execution, failure
+   analysis, reporting.
+
+CORE FEATURES & MODULES
+--------------------------------------------------------------------------------
+1. Scenario Generator
+   - LLM-guided adversarial scenario ideation (GPT-4o / Claude)
+   - Structured scenario schema: market, client profile, lifecycle events,
+     behavioral shocks
+   - Mutation operators (boundary values, constraint violations, rare
+     combinations)
+   - Scenario diversity scoring
+
+2. Synthetic Data Engine
+   - CopulaGAN / CTGAN / diffusion for realistic tabular client data
+   - Constraint satisfaction so synthetic clients remain internally consistent
+   - Calibration to real demographic / market distributions
+
+3. Engine Runner
+   - Black-box API interface
+   - White-box rule tracer (if source available)
+   - Batch execution with failure logging
+   - Determinism verification
+
+4. Failure Detector
+   - Invariant violation detection (negative outputs, impossible values,
+     constraint breaches)
+   - Anomaly scoring vs. expected distribution
+   - Worst-case magnitude and sensitivity analysis
+   - Differential testing across engine versions
+
+5. Root-Cause Analysis
+   - Cluster failures by scenario features and engine output patterns
+   - SHAP-style feature importance for failure drivers
+   - Minimal failing scenario extraction
+   - Causal graph of failure propagation
+
+6. Reporting
+   - Automated HTML/PDF model-risk report
+   - Executive summary: coverage, failure rate, top risks
+   - Developer drill-down: failing scenarios, traces, recommended fixes
+   - Audit trail for compliance
+
+TECH STACK
+--------------------------------------------------------------------------------
+- Python 3.11+
+- OpenAI / Anthropic API for LLM scenario generation
+- SDV / CTGAN / CopulaGAN for synthetic data
+- pydantic for scenario schemas
+- pytest + Hypothesis for property-based testing
+- pandas / polars for analysis
+- matplotlib / plotly for reporting
+- FastAPI for runner service
+
+SUCCESS METRICS
+--------------------------------------------------------------------------------
+- Generate 10,000+ adversarial scenarios per engine run
+  - Detect at least one meaningful failure class not caught by manual tests
+- Maintain synthetic data realism (KS test vs. real distributions)
+- Achieve <30 second report generation time
+- Achieve 100% deterministic reproducibility of test runs
+- Publish a case study on a real or simulated financial engine
+
+BUILD PHASES
+--------------------------------------------------------------------------------
+Phase 0 (v0.1 — weeks 1-3): Core runner
+  - Scenario schema
+  - Black-box engine interface
+  - Batch execution + failure detection
+  - Simple report
+
+Phase 1 (v0.2 — weeks 4-6): LLM adversarial scenarios
+  - Prompt engineering for scenario ideation
+  - Mutation operators
+  - Diversity scoring
+
+Phase 2 (v0.3 — weeks 7-10): Synthetic data
+  - CTGAN / CopulaGAN integration
+  - Constraint satisfaction
+  - Realism validation
+
+Phase 3 (v0.4 — weeks 11-14): Root-cause + reporting
+  - Failure clustering
+  - Minimal failing scenarios
+  - Automated PDF/HTML report
+
+Phase 4 (v0.5 — months 4-6): Case study + FS integration
+  - Apply to a real or public financial engine
+  - Publish "Chaos Monkey for Financial Advice Engines"
+  - Extract IP-cleaned open-source version
+
+INTERVIEW TALKING POINTS
+--------------------------------------------------------------------------------
+- "I built an adversarial stress-testing framework that finds failure modes in
+  deterministic financial engines."
+- "It uses LLMs to generate edge-case scenarios and synthetic data to create
+  realistic but extreme client profiles."
+- "It produces automated model-risk reports that a compliance team can use."
+- "This is the same adversarial mindset quant firms use to validate strategies
+  before deploying capital."
+
+DIFFERENTIATOR / REVOLUTIONARY ANGLE
+--------------------------------------------------------------------------------
+First open-source framework to combine:
+1. LLM-driven adversarial scenario ideation
+2. Synthetic tabular data generation
+3. Automated failure detection for financial engines
+4. Root-cause clustering and audit-ready reporting
+This is not a test suite; it is a continuous model-risk platform.
+
+REPO NAME CANDIDATES
+--------------------------------------------------------------------------------
+- stresstest-ai
+- adversarial-finance-validator
+- chaos-finance
+
+FUTURE EXTENSIONS
+--------------------------------------------------------------------------------
+- Apply to trading strategy validation ( Lumina LOB strategies )
+- Integration with ConformalFinance for uncertainty-aware stress bands
+- Regulatory report templates (ASIC, SEC, FCA)
+- Real-time monitoring mode
